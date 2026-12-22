@@ -31,7 +31,7 @@ function servirArchivo(res, ruta) {
     return responderJson(res, 404, { error: 'Ruta no encontrada' });
   }
   res.writeHead(200, { 'Content-Type': TIPOS[path.extname(archivo)] || 'application/octet-stream' });
-  fs.createReadStream(archivo).pipe(res);
+  fs.createReadStream(archivo).on('error', () => res.destroy()).pipe(res);
 }
 
 // Si la operación falló responde su error; si no, los datos con el código de éxito.

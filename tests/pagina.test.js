@@ -68,6 +68,12 @@ test('CA-03 · si la API rechaza la reserva, muestra su mensaje como error', asy
   assert.strictEqual(pagina.mensaje.className, 'error');
 });
 
+test('CA-03 · el navegador no valida por su cuenta, para que se vea el mensaje de la API', async () => {
+  const { html } = await abrirPagina();
+  assert.match(html, /<form id="reservar" novalidate>/);
+  assert.match(html, /<form id="cancelar" novalidate>/);
+});
+
 test('CA-04 · al elegir sala y fecha muestra las horas ocupadas', async () => {
   await app.reservar();
   const pagina = await abrirPagina();

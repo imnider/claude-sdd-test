@@ -28,7 +28,7 @@
 
   <h2>Reservar</h2>
   <p>De lunes a viernes, de 08:00 a 18:00, en bloques de 30 minutos y por un máximo de 4 horas.</p>
-  <form id="reservar">
+  <form id="reservar" novalidate>
     <label for="sala">Sala</label>
     <select id="sala" required></select>
     <label for="fecha">Fecha</label>
@@ -48,7 +48,7 @@
   <p id="ocupadas" role="status"></p>
 
   <h2>Cancelar una reserva</h2>
-  <form id="cancelar">
+  <form id="cancelar" novalidate>
     <label for="codigo">Código</label>
     <input id="codigo" autocomplete="off" required>
     <button>Cancelar reserva</button>

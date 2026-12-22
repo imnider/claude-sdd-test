@@ -28,7 +28,10 @@ function levantarApp() {
     limpiarReservas();
     app.hora = HOY;
   });
-  test.after(() => servidor.close());
+  test.after(() => {
+    servidor.close();
+    servidor.closeAllConnections(); // Una petición colgada no deja colgadas las pruebas.
+  });
 
   // Devuelve { estado, datos } para comparar código HTTP y cuerpo a la vez.
   app.pedir = async (metodo, ruta, cuerpo) => {

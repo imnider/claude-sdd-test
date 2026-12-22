@@ -13,7 +13,7 @@ La gente reserva, ve qué horas están ocupadas y cancela desde el navegador, si
 | Pregunta | Decisión | Quién decidió |
 |---|---|---|
 | ¿Una página o varias? | Una sola, la que ya existe: salas, reservar y cancelar. | Claude (confirmar) |
-| ¿Dónde están las reglas? | Solo en la API. La página muestra el mensaje que la API devuelve, tal cual. | Claude (confirmar) |
+| ¿Dónde están las reglas? | Solo en la API. La página muestra el mensaje que la API devuelve, tal cual; el navegador no valida por su cuenta (`novalidate`). | Claude (confirmar) |
 | ¿Cuándo se ven las horas ocupadas? | Al elegir sala y fecha, y se actualizan después de reservar o cancelar. | Claude (confirmar) |
 
 ## Contrato

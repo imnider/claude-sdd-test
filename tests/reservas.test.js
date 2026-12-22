@@ -21,6 +21,16 @@ test('CA-01 · crea reservas contiguas o en otra sala y no devuelve datos person
   }
 });
 
+test('CA-01 · acepta los límites de horario, duración y anticipación', async () => {
+  const casos = [
+    { inicio: '08:00', fin: '12:00' },
+    { inicio: '14:00', fin: '18:00' },
+    { fecha: '2030-01-07', inicio: '09:00', fin: '10:00' },
+    { fecha: '2030-03-08' },
+  ];
+  for (const caso of casos) assert.strictEqual((await app.reservar(caso)).estado, 201, JSON.stringify(caso));
+});
+
 test('CA-02 · rechaza con 409 los cruces en la misma sala', async () => {
   assert.strictEqual((await app.reservar()).estado, 201);
   for (const [inicio, fin] of [['10:00', '11:00'], ['10:30', '11:30'], ['09:30', '10:30'], ['09:00', '12:00']]) {
