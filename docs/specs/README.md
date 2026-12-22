@@ -23,4 +23,4 @@ Una función = un archivo `NNN-nombre.md` = un archivo de pruebas. La especifica
 
 ## Cambiar una función que ya existe
 
-Edita su especificación, después sus pruebas y al final el código. No crees otra especificación para la misma función. El historial lo guarda git.
+Edita su especificación, después sus pruebas y al final el código. No crees otra especificación para la misma función. La 005 es la excepción: separa el aspecto de la página (005) de lo que hace (004). El historial lo guarda git.

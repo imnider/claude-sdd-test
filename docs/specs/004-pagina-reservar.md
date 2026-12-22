@@ -42,4 +42,4 @@ En todos: «hoy» es 2030-01-07 a las 09:00, y se usa la sala 1 el 2030-01-08.
 
 ## Fuera de alcance
 
-Calendario visual, marcos de trabajo (frameworks), idiomas distintos del español y recordar los datos de la persona.
+Vista de varios días a la vez, marcos de trabajo (frameworks), idiomas distintos del español y recordar los datos de la persona.
