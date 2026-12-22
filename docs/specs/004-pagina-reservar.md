@@ -13,19 +13,21 @@ La gente reserva, ve qué horas están ocupadas y cancela desde el navegador, si
 | Pregunta | Decisión | Quién decidió |
 |---|---|---|
 | ¿Una página o varias? | Una sola, la que ya existe: salas, reservar y cancelar. | Claude (confirmar) |
-| ¿Dónde están las reglas? | Solo en la API. La página muestra el mensaje que la API devuelve, tal cual; el navegador no valida por su cuenta (`novalidate`). | Claude (confirmar) |
+| ¿Dónde están las reglas? | Decide la API. La página solo ayuda a elegir (ofrece las horas y los días que se pueden reservar) y muestra el mensaje que la API devuelve, tal cual; el navegador no valida por su cuenta (`novalidate`). | Claude (confirmar) |
 | ¿Cuándo se ven las horas ocupadas? | Al elegir sala y fecha, y se actualizan después de reservar o cancelar. | Claude (confirmar) |
 
 ## Contrato
 
 En `public/index.html`:
 
-- Formulario `#reservar` con los campos `sala` (lista), `fecha`, `inicio`, `fin`, `nombre`, `correo` y `asistentes`. El `id` de cada campo es su nombre, y cada uno tiene su etiqueta.
+- Formulario `#reservar` con los campos `sala`, `inicio` y `fin` (listas), `fecha`, `nombre`, `correo` y `asistentes`. El `id` de cada campo es su nombre, y cada uno tiene su etiqueta.
 - `#ocupadas`: horas ocupadas de la sala y la fecha elegidas.
 - Formulario `#cancelar` con el campo `codigo`.
 - `#mensaje`: resultado de la última acción. Si falla, tiene la clase `error`.
 
 `public/app.js` usa las rutas de las especificaciones 001, 002 y 003. Si la API no responde, el mensaje es `No se pudo conectar. Intenta de nuevo.`.
+
+El aspecto y los componentes están en la [005](005-diseno-visual.md).
 
 ## Criterios de aceptación
 
