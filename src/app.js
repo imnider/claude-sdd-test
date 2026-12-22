@@ -6,7 +6,7 @@ const { listarSalas } = require('./salas');
 const { crearReserva, horasOcupadas, cancelarReserva } = require('./reservas');
 
 const CARPETA_PUBLICA = path.join(__dirname, '..', 'public');
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' };
 
 function responderJson(res, estado, datos) {
   res.writeHead(estado, { 'Content-Type': 'application/json; charset=utf-8' });

@@ -1,0 +1,47 @@
+/* Únicos valores de color y duración de la página. Colores: light-dark(claro, oscuro). */
+:root {
+  color-scheme: light dark;
+
+  --fondo: light-dark(#eef1f3, #14181b);
+  --superficie: light-dark(#ffffff, #1d2327);
+  --tinta: light-dark(#14181b, #eef2f4);
+  --tinta-suave: light-dark(#4f5a62, #a9b4bc);
+  --linea: light-dark(#c5cdd2, #3b464d);
+  --borde: light-dark(#6e7a82, #7f8c94);
+  --error: light-dark(#a8123e, #ff8fa8);
+  --sobre-color: light-dark(#ffffff, #14181b);
+
+  /* Un color por sala. La elegida da el acento de toda la página. */
+  --sala-1: light-dark(#ad3a1c, #ff9470);
+  --sala-2: light-dark(#1f4fbf, #8fb2ff);
+  --sala-3: light-dark(#006a74, #4fd0d6);
+  --sala-4: light-dark(#2b6b2f, #86d07f);
+  --acento: var(--tinta);
+
+  --letra: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --letra-placa: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
+
+  --alto-control: 2.75rem;
+  --grosor: 2px;
+
+  --t-rapido: .14s;
+  --t-medio: .28s;
+  --t-lento: .45s;
+  --salida: cubic-bezier(.2, .8, .2, 1);
+}
+
+[data-tema="claro"] { color-scheme: light; }
+[data-tema="oscuro"] { color-scheme: dark; }
+
+[data-sala="1"] { --acento: var(--sala-1); }
+[data-sala="2"] { --acento: var(--sala-2); }
+[data-sala="3"] { --acento: var(--sala-3); }
+[data-sala="4"] { --acento: var(--sala-4); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-rapido: 0s;
+    --t-medio: 0s;
+    --t-lento: 0s;
+  }
+}

@@ -2,11 +2,11 @@
 
 ## Función elegida
 
-Número y título en `docs/requerimiento.md`: **1 · Crear una reserva**. Además: 2 · Ver las reservas de una sala en un día, 3 · Cancelar una reserva y 4 · Una página para reservar.
+Número y título en `docs/requerimiento.md`: **1 · Crear una reserva**. Además: 2 · Ver las reservas de una sala en un día, 3 · Cancelar una reserva y 4 · Una página para reservar, con un diseño visual propio.
 
 ## Especificación
 
-- Enlace a la especificación: [001 · Crear una reserva](specs/001-crear-reserva.md). Las demás: [002](specs/002-ver-reservas.md), [003](specs/003-cancelar-reserva.md) y [004](specs/004-pagina-reservar.md).
+- Enlace a la especificación: [001 · Crear una reserva](specs/001-crear-reserva.md). Las demás: [002](specs/002-ver-reservas.md), [003](specs/003-cancelar-reserva.md), [004](specs/004-pagina-reservar.md) y [005](specs/005-diseno-visual.md).
 - Criterios de aceptación medibles (función 1; los de las otras están en su especificación). «Hoy» es lunes 2030-01-07 a las 09:00 y la reserva base es sala 1, 2030-01-08, de 10:00 a 11:00:
   - **CA-01** · Dada la reserva base ya creada, cuando se pide la misma sala de 11:00 a 12:00, la misma sala de 09:00 a 10:00 o la sala 2 de 10:00 a 11:00, entonces responde 201 con `salaId`, `fecha`, `inicio`, `fin`, `asistentes` y `codigo`, sin nombre ni correo. También responde 201 en los límites: de 08:00 a 12:00, de 14:00 a 18:00, hoy desde las 09:00 en punto y el día 60 (2030-03-08).
   - **CA-02** · Dada la reserva base ya creada, cuando se pide la sala 1 ese día de 10:00 a 11:00, 10:30 a 11:30, 09:30 a 10:30 o 09:00 a 12:00, entonces responde 409 con `La sala ya está reservada en ese horario`.
@@ -58,24 +58,31 @@ Número y título en `docs/requerimiento.md`: **1 · Crear una reserva**. Ademá
   - CA-04 · al elegir sala y fecha muestra las horas ocupadas
   - CA-05 · dice que no hay reservas si el día está libre
   - CA-06 · cancela con el código
+- `tests/diseno.test.js`
+  - CA-01 · no hay degradados
+  - CA-02 · los colores solo están en tokens.css
+  - CA-03 · el texto tiene contraste de 4.5 o más en claro y en oscuro
+  - CA-04 · aplica el modo guardado y, si no hay uno válido, deja el del sistema
+  - CA-05 · los campos nativos están dentro de su componente
+  - CA-06 · toda animación usa un token de duración, que vale 0s con movimiento reducido
 - `tests/app.test.js` (defectos corregidos, sin criterio)
   - leerCuerpo conserva una tilde partida entre dos trozos de la petición
   - un archivo que no se puede leer no detiene el servidor
 
-- Rojo antes de implementar: 21 pruebas nuevas fallaban y las 3 de la plantilla pasaban (commit «Pruebas de las especificaciones 001 a 004 (en rojo)»).
+- Rojo antes de implementar: 21 pruebas nuevas fallaban y las 3 de la plantilla pasaban (commit «Pruebas de las especificaciones 001 a 004 (en rojo)»). Las 6 del diseño también se vieron fallar antes.
 - Salida de `npm test` (últimas líneas):
 
 ```
-ℹ tests 27
+ℹ tests 33
 ℹ suites 0
-ℹ pass 27
+ℹ pass 33
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
 ```
 
-- Si una parte no es código: no aplica. La página también se probó en Edge contra el servidor real: elegir sala y fecha, reservar, repetir la reserva (rechazada) y cancelar.
+- Si una parte no es código: no aplica. La página también se probó en Edge contra el servidor real: elegir sala y fecha, reservar, repetir la reserva (rechazada) y cancelar; y el diseño con ratón y teclado, en claro, oscuro y tamaño de móvil.
 
 ## Revisión
 

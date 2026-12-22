@@ -4,55 +4,80 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reservas de salas</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #ddd; }
-    form { display: grid; grid-template-columns: 9rem 1fr; gap: .5rem; max-width: 420px; align-items: center; }
-    input, select, button { font: inherit; padding: .35rem; }
-    button { grid-column: 2; justify-self: start; }
-    #ocupadas { min-height: 1.5rem; }
-    #mensaje { font-weight: 600; color: #060; }
-    #mensaje.error { color: #a00; }
-  </style>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="tema.js"></script>
+  <link rel="stylesheet" href="estilos/tokens.css">
+  <link rel="stylesheet" href="estilos/base.css">
+  <link rel="stylesheet" href="estilos/componentes.css">
+  <script type="module" src="interfaz.js"></script>
 </head>
 <body>
-  <h1>Reservas de salas</h1>
-  <h2>Salas</h2>
-  <table>
-    <thead><tr><th>Sala</th><th>Capacidad</th><th>Piso</th></tr></thead>
-    <tbody id="salas"></tbody>
-  </table>
+  <header class="cabecera">
+    <h1>Reservas de salas</h1>
+    <ui-tema></ui-tema>
+  </header>
 
-  <p id="mensaje" role="status"></p>
+  <main class="contenido">
+    <div id="salas" class="salas" role="group" aria-label="Salas"></div>
 
-  <h2>Reservar</h2>
-  <p>De lunes a viernes, de 08:00 a 18:00, en bloques de 30 minutos y por un máximo de 4 horas.</p>
-  <form id="reservar" novalidate>
-    <label for="sala">Sala</label>
-    <select id="sala" required></select>
-    <label for="fecha">Fecha</label>
-    <input id="fecha" type="date" required>
-    <label for="inicio">Desde</label>
-    <input id="inicio" type="time" step="1800" required>
-    <label for="fin">Hasta</label>
-    <input id="fin" type="time" step="1800" required>
-    <label for="nombre">Nombre</label>
-    <input id="nombre" maxlength="100" autocomplete="name" required>
-    <label for="correo">Correo</label>
-    <input id="correo" type="email" maxlength="254" autocomplete="email" required>
-    <label for="asistentes">Asistentes</label>
-    <input id="asistentes" type="number" min="1" required>
-    <button>Reservar</button>
-  </form>
-  <p id="ocupadas" role="status"></p>
+    <div class="columnas">
+      <section class="pila">
+        <h2>Reservar</h2>
+        <form id="reservar" novalidate>
+          <div class="campo">
+            <label for="sala">Sala</label>
+            <ui-select><select id="sala" required></select></ui-select>
+          </div>
+          <div class="campo">
+            <label for="fecha">Fecha</label>
+            <ui-fecha dias="60"><input id="fecha" type="date" required></ui-fecha>
+          </div>
+          <div class="campo">
+            <label for="inicio">Desde</label>
+            <ui-select horas="08:00-18:00"><select id="inicio" required><option value="">Elige la hora</option></select></ui-select>
+          </div>
+          <div class="campo">
+            <label for="fin">Hasta</label>
+            <ui-select horas="08:00-18:00"><select id="fin" required><option value="">Elige la hora</option></select></ui-select>
+          </div>
+          <div class="campo ancho">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" maxlength="100" autocomplete="name" required>
+          </div>
+          <div class="campo ancho">
+            <label for="correo">Correo</label>
+            <input id="correo" type="email" maxlength="254" autocomplete="email" required>
+          </div>
+          <div class="campo">
+            <label for="asistentes">Asistentes</label>
+            <ui-numero><input id="asistentes" type="number" min="1" required></ui-numero>
+          </div>
+          <div class="campo ancho"><button class="boton">Reservar</button></div>
+        </form>
+        <ui-boleto id="boleto" hidden></ui-boleto>
+      </section>
 
-  <h2>Cancelar una reserva</h2>
-  <form id="cancelar" novalidate>
-    <label for="codigo">Código</label>
-    <input id="codigo" autocomplete="off" required>
-    <button>Cancelar reserva</button>
-  </form>
+      <section class="pila">
+        <h2>Horas de ese día</h2>
+        <p id="ocupadas" role="status"></p>
+        <ui-agenda id="agenda" desde="08:00" hasta="18:00"></ui-agenda>
+        <p class="nota">De lunes a viernes, de 08:00 a 18:00, en bloques de 30 minutos y por un máximo de 4 horas. Pulsa una hora libre para elegirla.</p>
+      </section>
+    </div>
+
+    <section class="cancelar">
+      <h2>Cancelar una reserva</h2>
+      <form id="cancelar" novalidate>
+        <div class="campo">
+          <label for="codigo">Código</label>
+          <input id="codigo" autocomplete="off" spellcheck="false" required>
+        </div>
+        <button class="boton secundario">Cancelar reserva</button>
+      </form>
+    </section>
+  </main>
+
+  <ui-aviso><p id="mensaje" role="status"></p></ui-aviso>
   <script src="app.js"></script>
 </body>
 </html>

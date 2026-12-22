@@ -1,0 +1,193 @@
+/* Un bloque por componente. Colores y duraciones: solo los de tokens.css. */
+
+/* El campo nativo guarda el valor; lo que se ve es el componente. */
+.nativo { display: none; }
+
+/* --- Controles: comparten caja, borde y foco --- */
+label { font-weight: 600; font-size: .9375rem; width: fit-content; }
+
+.control, input:not(.nativo), select:not(.nativo) {
+  width: 100%;
+  height: var(--alto-control);
+  padding: 0 .85rem;
+  border: var(--grosor) solid var(--borde);
+  border-radius: 0;
+  background: var(--superficie);
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  transition: border-color var(--t-rapido), background-color var(--t-medio);
+}
+.control { display: flex; align-items: center; justify-content: space-between; gap: .75rem; cursor: pointer; }
+.control > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.control[data-vacio] > span { color: var(--tinta-suave); }
+.control:hover, input:hover { border-color: var(--tinta); }
+.control[aria-expanded="true"], input:focus { border-color: var(--acento); }
+input:focus-visible { outline-offset: 0; outline-width: 2px; }
+input:-webkit-autofill {
+  -webkit-text-fill-color: var(--tinta);
+  box-shadow: inset 0 0 0 10rem var(--superficie);
+}
+
+.boton {
+  height: var(--alto-control);
+  padding: .15em 1.5rem 0; /* DIN queda alta en la caja. */
+  border: 0;
+  border-radius: 0;
+  background: var(--acento);
+  color: var(--sobre-color);
+  font: 700 1.0625rem var(--letra-placa);
+  cursor: pointer;
+  transition: background-color var(--t-medio), color var(--t-medio), transform var(--t-rapido);
+}
+.boton:hover { background: var(--tinta); color: var(--fondo); }
+.boton:active { transform: translateY(2px); }
+.boton.secundario { background: var(--tinta); color: var(--fondo); }
+.boton.secundario:hover { background: var(--acento); color: var(--sobre-color); }
+
+/* --- Panel que se abre bajo un control (ui-select, ui-fecha) --- */
+ui-select, ui-fecha { display: block; position: relative; min-width: 0; }
+.panel {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 100%;
+  border: var(--grosor) solid var(--acento);
+  background: var(--superficie);
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path var(--t-medio) var(--salida), visibility var(--t-medio);
+}
+.panel.arriba { top: auto; bottom: calc(100% + 4px); clip-path: inset(100% 0 0 0); }
+.abierto > .panel { visibility: visible; clip-path: inset(0); }
+
+/* Flecha y calendario, dibujados con bordes */
+.flecha { flex: none; width: .6rem; height: .6rem; margin-top: -.3rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform var(--t-medio) var(--salida); }
+.abierto .flecha { transform: translateY(.3rem) rotate(225deg); }
+.icono-fecha { flex: none; width: 1.1rem; height: 1.1rem; border: 2px solid currentColor; border-top-width: 6px; }
+
+/* --- ui-select --- */
+.opciones { max-height: 15.5rem; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none; }
+.opciones::-webkit-scrollbar-track { background: var(--superficie); }
+.opciones::-webkit-scrollbar-thumb { border-color: var(--superficie); }
+.opciones li { padding: .55rem .85rem; cursor: pointer; }
+.opciones li.activa { background: var(--linea); }
+.opciones li[aria-selected="true"] { background: var(--acento); color: var(--sobre-color); }
+.opciones li.activa[aria-selected="true"] { text-decoration: underline; text-underline-offset: 3px; }
+
+/* --- ui-fecha --- */
+ui-fecha .panel { right: 0; left: auto; width: 20rem; max-width: calc(100vw - 2rem); padding: .75rem; }
+.mes { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; font: 700 1.125rem var(--letra-placa); }
+.mes button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 0; background: transparent; color: inherit; cursor: pointer; transition: background-color var(--t-rapido); }
+.mes button:hover { background: var(--linea); }
+.mes button i { width: .6rem; height: .6rem; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateX(2px) rotate(45deg); }
+.mes button:last-child i { transform: translateX(-2px) rotate(225deg); }
+.dias { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.dias th { padding: .25rem 0; color: var(--tinta-suave); font-size: .8125rem; font-weight: 600; }
+.dias td { padding: 1px; }
+.dias button { width: 100%; height: 2.35rem; padding: 0; border: 2px solid transparent; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color var(--t-rapido); }
+.dias button:hover { background: var(--linea); }
+.dias button.hoy { border-color: var(--borde); }
+.dias button[aria-disabled="true"] { background: transparent; color: var(--tinta-suave); text-decoration: line-through; cursor: not-allowed; }
+.dias button[aria-pressed="true"] { background: var(--acento); color: var(--sobre-color); }
+.dias.siguiente { animation: entrar-derecha var(--t-medio) var(--salida); }
+.dias.anterior { animation: entrar-izquierda var(--t-medio) var(--salida); }
+@keyframes entrar-derecha { from { transform: translateX(1.25rem); opacity: 0; } }
+@keyframes entrar-izquierda { from { transform: translateX(-1.25rem); opacity: 0; } }
+
+/* --- ui-numero --- */
+ui-numero { display: grid; grid-template-columns: var(--alto-control) minmax(0, 1fr) var(--alto-control); }
+ui-numero input { border-inline: 0 !important; text-align: center !important; appearance: textfield; font-variant-numeric: tabular-nums; }
+ui-numero input::-webkit-inner-spin-button { display: none; }
+ui-numero button { border: var(--grosor) solid var(--borde); background: var(--superficie); color: var(--tinta); font: 700 1.25rem var(--letra-placa); cursor: pointer; transition: background-color var(--t-rapido), color var(--t-rapido); }
+ui-numero button:hover { background: var(--tinta); color: var(--fondo); }
+
+/* --- ui-placa --- */
+ui-placa { display: block; }
+.placa {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  width: 100%;
+  height: 100%;
+  min-height: 11rem;
+  padding: 1rem;
+  overflow: hidden;
+  border: 0;
+  background: var(--superficie);
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--t-medio), background-color var(--t-medio);
+}
+/* El color sube desde abajo: un poco al pasar el cursor, entero al elegir. */
+.placa::before { content: ""; position: absolute; inset: 0; background: var(--acento); transform: translateY(calc(100% - 6px)); transition: transform var(--t-lento) var(--salida); }
+.placa:hover::before { transform: translateY(calc(100% - 16px)); }
+.placa[aria-pressed="true"]::before { transform: none; }
+.placa[aria-pressed="true"] { color: var(--sobre-color); }
+.placa > * { position: relative; }
+.placa .piso { display: flex; align-items: baseline; gap: .5rem; color: var(--acento); font-family: var(--letra-placa); transition: color var(--t-medio); }
+.placa[aria-pressed="true"] .piso { color: inherit; }
+.placa .piso b { font-size: 4.5rem; line-height: .85; }
+.placa .nombre { font: 700 1.25rem/1.2 var(--letra-placa); }
+.placa .capacidad { padding-bottom: .5rem; font-size: .9375rem; }
+
+/* --- ui-agenda --- */
+ui-agenda { display: block; --alto: 1.6rem; }
+.dia { position: relative; height: calc(var(--alto) * var(--bloques)); margin: .75rem 0 .75rem 3.75rem; background: var(--superficie); }
+.dia .hora { position: absolute; left: -3.75rem; top: calc(var(--alto) * var(--i)); transform: translateY(-50%); color: var(--tinta-suave); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.dia .bloque { position: absolute; inset-inline: 0; top: calc(var(--alto) * var(--i)); height: var(--alto); border-top: 1px solid transparent; cursor: pointer; transition: background-color var(--t-rapido); }
+.dia .bloque.en-punto { border-top-color: var(--linea); }
+.dia .bloque:hover { background: var(--linea); }
+.dia .tramo { position: absolute; inset-inline: 0; top: calc(var(--alto) * var(--i)); height: calc(var(--alto) * var(--n)); padding: .1rem .75rem; overflow: hidden; font: 700 .9375rem/1.3 var(--letra-placa); }
+.dia .ocupado { background: var(--acento); color: var(--sobre-color); cursor: not-allowed; transform-origin: top; animation: ocupar var(--t-lento) var(--salida); transition: background-color var(--t-medio); }
+.dia .elegido { border: 3px solid var(--tinta); color: var(--tinta); pointer-events: none; transition: top var(--t-medio) var(--salida), height var(--t-medio) var(--salida), opacity var(--t-rapido); }
+.dia .elegido.choca { border-color: var(--error); color: transparent; }
+.dia .elegido[hidden] { display: block; opacity: 0; }
+@keyframes ocupar { from { transform: scaleY(0); } }
+
+/* --- ui-boleto --- */
+ui-boleto:not([hidden]) { display: grid; gap: .75rem; padding: 1.25rem; background: var(--superficie); animation: desplegar var(--t-lento) var(--salida); }
+.letras { display: flex; gap: 4px; }
+.letras span { display: grid; place-items: center; flex: 1; max-width: 2.75rem; height: 3.5rem; background: var(--tinta); color: var(--fondo); font: 700 1.75rem var(--letra-placa); }
+.letras span.gira { animation: girar var(--t-rapido) linear; }
+ui-boleto .boton { justify-self: start; }
+@keyframes girar { from { transform: rotateX(-80deg); } }
+@keyframes desplegar { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+/* --- ui-aviso --- */
+ui-aviso {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: 1.25rem;
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  background: var(--tinta);
+  color: var(--fondo);
+  font-weight: 600;
+  visibility: hidden;
+  transform: translate(-50%, calc(100% + 2rem));
+  transition: transform var(--t-medio) var(--salida), visibility var(--t-medio), background-color var(--t-medio);
+}
+ui-aviso.visible { visibility: visible; transform: translate(-50%, 0); }
+ui-aviso.fallo { background: var(--error); color: var(--sobre-color); }
+ui-aviso p { padding: .85rem 1.1rem; }
+ui-aviso button { flex: none; width: 3rem; border: 0; background: transparent; color: inherit; font: 400 1.75rem/1 var(--letra); cursor: pointer; }
+ui-aviso button:hover { text-decoration: underline; }
+ui-aviso button:focus-visible { outline-color: currentColor; outline-offset: -5px; }
+
+/* --- ui-tema --- */
+.tema { display: flex; align-items: center; gap: .6rem; width: auto; font-weight: 600; }
+.tema i { width: 1.15rem; height: 1.15rem; border: 2px solid currentColor; border-radius: 50%; overflow: hidden; transition: transform var(--t-lento) var(--salida); }
+.tema i::before { content: ""; display: block; width: 50%; height: 100%; background: currentColor; }
+.tema[data-modo="oscuro"] i { transform: rotate(180deg); }
+
+/* El modo nuevo baja como una persiana sobre el anterior. */
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { mix-blend-mode: normal; animation: persiana var(--t-lento) var(--salida); }
+@keyframes persiana { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }

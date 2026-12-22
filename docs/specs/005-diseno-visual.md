@@ -39,7 +39,7 @@ La página funciona, pero parece un formulario sin terminar. Debe verse corporat
 | `ui-numero` | Número con botones − y + |
 | `ui-placa` | Placa de una sala; al pulsarla se elige |
 | `ui-agenda` | El día de 08:00 a 18:00: ocupado, libre y lo que se está eligiendo. Al pulsar una hora libre se elige una hora desde ahí |
-| `ui-boleto` | Código de la reserva, con botón para copiar |
+| `ui-boleto` | Código de la reserva, con botón para copiar. Al aparecer, Desde y Hasta se vacían |
 | `ui-aviso` | Muestra `#mensaje` flotando. El éxito se oculta a los 8 segundos; el error, al cerrarlo |
 | `ui-tema` | Botón de modo claro u oscuro |
 

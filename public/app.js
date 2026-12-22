@@ -21,22 +21,17 @@ async function llamarApi(ruta, opciones) {
   return datos;
 }
 
-function crear(etiqueta, texto) {
-  const elemento = document.createElement(etiqueta);
-  elemento.textContent = texto;
-  return elemento;
-}
-
 async function cargarSalas() {
   try {
     const salas = await llamarApi('/api/salas');
     campo('salas').replaceChildren(...salas.map((sala) => {
-      const fila = document.createElement('tr');
-      fila.append(crear('td', sala.nombre), crear('td', sala.capacidad), crear('td', sala.piso));
-      return fila;
+      const placa = document.createElement('ui-placa');
+      placa.sala = sala;
+      return placa;
     }));
     campo('sala').replaceChildren(...salas.map((sala) => {
-      const opcion = crear('option', `${sala.nombre} (${sala.capacidad} personas)`);
+      const opcion = document.createElement('option');
+      opcion.textContent = sala.nombre;
       opcion.value = sala.id;
       return opcion;
     }));
@@ -49,9 +44,10 @@ async function mostrarOcupadas() {
   const sala = campo('sala').value;
   const fecha = campo('fecha').value;
   let texto = '';
+  let horas = [];
   if (sala && fecha) {
     try {
-      const horas = await llamarApi(`/api/salas/${sala}/reservas?fecha=${fecha}`);
+      horas = await llamarApi(`/api/salas/${sala}/reservas?fecha=${fecha}`);
       texto = horas.length
         ? `Ocupada: ${horas.map((h) => `${h.inicio} a ${h.fin}`).join(', ')}`
         : 'Sin reservas ese día';
@@ -62,6 +58,7 @@ async function mostrarOcupadas() {
     if (sala !== campo('sala').value || fecha !== campo('fecha').value) return;
   }
   campo('ocupadas').textContent = texto;
+  campo('agenda').horas = horas;
 }
 
 // Conecta un formulario con una acción que devuelve el mensaje de éxito.
@@ -91,11 +88,13 @@ alEnviar('reservar', async () => {
       asistentes: Number(campo('asistentes').value),
     }),
   });
+  campo('boleto').codigo = codigo;
   return `Reserva creada. Guarda este código para cancelarla: ${codigo}`;
 });
 
 alEnviar('cancelar', async () => {
   await llamarApi(`/api/reservas/${encodeURIComponent(campo('codigo').value.trim())}`, { method: 'DELETE' });
+  campo('boleto').codigo = '';
   return 'Reserva cancelada';
 });
 

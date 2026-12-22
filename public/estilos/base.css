@@ -1,0 +1,54 @@
+/* Página, texto y lo que el navegador dibuja por su cuenta: foco, selección, scrollbar, autocompletado. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 1rem/1.5 var(--letra);
+  accent-color: var(--acento);
+  caret-color: var(--acento);
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-gutter: stable;
+  transition: background-color var(--t-medio);
+}
+
+body { margin: 0; }
+
+h1, h2, p { margin: 0; }
+h1, h2 { font-family: var(--letra-placa); font-weight: 700; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+h2 { font-size: 1.5rem; }
+
+::selection { background: var(--acento); color: var(--sobre-color); }
+
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
+/* Scrollbar plana. Firefox no tiene ::-webkit-scrollbar y usa la propiedad estándar. */
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { background: var(--fondo); }
+::-webkit-scrollbar-thumb { background: var(--borde); border: 4px solid var(--fondo); }
+::-webkit-scrollbar-thumb:hover { background: var(--acento); }
+::-webkit-scrollbar-corner { background: var(--fondo); }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-color: var(--borde) var(--fondo); scrollbar-width: thin; }
+}
+
+/* Estructura */
+.cabecera, .contenido { width: min(68rem, 100%); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.75rem; }
+.contenido { display: grid; gap: 2.5rem; padding-bottom: 7rem; }
+.salas { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; min-height: 11rem; }
+.columnas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.pila { display: grid; gap: 1.25rem; align-content: start; }
+.nota { color: var(--tinta-suave); max-width: 60ch; }
+.cancelar { display: grid; gap: 1.25rem; padding-top: 2rem; border-top: var(--grosor) solid var(--linea); }
+
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1rem; }
+.cancelar form { display: flex; flex-wrap: wrap; align-items: end; }
+.campo { display: grid; gap: .35rem; align-content: start; min-width: 0; }
+.campo.ancho { grid-column: 1 / -1; }
+
+@media (max-width: 48rem) {
+  .salas { grid-template-columns: 1fr 1fr; }
+  .columnas { grid-template-columns: minmax(0, 1fr); }
+}

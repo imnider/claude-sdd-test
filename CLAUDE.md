@@ -16,7 +16,8 @@ Proyecto integrador del curso: una API y una página para reservar salas de reun
 - `crearApp({ ahora })` recibe el reloj, para fijar la fecha en las pruebas.
 - `src/app.js` exporta `leerCuerpo(req)` (JSON del cuerpo; `null` si no es válido) y `responderJson(res, estado, datos)`.
 - Los errores de la API responden `{ "error": "mensaje" }` en español, con el código HTTP que corresponde (400, 404, 409).
-- `public/index.html` + `public/app.js`: la página, HTML y JS sin framework.
+- `public/index.html` + `public/app.js`: la página, HTML y JS sin framework. `app.js` solo habla con la API.
+- Aspecto (spec 005): un elemento personalizado por archivo en `public/componentes/`, conectados en `public/interfaz.js`. Colores y duraciones solo en `public/estilos/tokens.css`; nada de degradados.
 - Las pruebas están en `tests/`, un archivo por especificación. `tests/apoyo.js` levanta la app en un puerto libre con un reloj fijo.
 
 ## Cómo trabajamos
