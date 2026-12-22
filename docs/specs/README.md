@@ -4,6 +4,10 @@ Una función = un archivo `NNN-nombre.md` = un archivo de pruebas. La especifica
 
 | Nº | Especificación | Pruebas | Estado |
 |---|---|---|---|
+| 001 | [Crear una reserva](001-crear-reserva.md) | `tests/reservas.test.js` | borrador |
+| 002 | [Ver las reservas de una sala en un día](002-ver-reservas.md) | `tests/ver-reservas.test.js` | borrador |
+| 003 | [Cancelar una reserva](003-cancelar-reserva.md) | `tests/cancelar-reserva.test.js` | borrador |
+| 004 | [Página para reservar](004-pagina-reservar.md) | `tests/pagina.test.js` | borrador |
 
 ## Cómo se trabaja una función
 
