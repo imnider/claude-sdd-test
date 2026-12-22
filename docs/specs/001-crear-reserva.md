@@ -1,7 +1,7 @@
 # Especificación: crear una reserva
 
 - **Función:** 1 · Crear una reserva
-- **Estado:** borrador
+- **Estado:** aprobada
 - **Pruebas:** `tests/reservas.test.js`
 
 ## Qué problema resuelve
@@ -12,15 +12,15 @@ Hoy dos equipos llegan a la misma sala a la misma hora. Una persona reserva una 
 
 | Pregunta | Decisión | Quién decidió |
 |---|---|---|
-| ¿Una reserva puede empezar a la hora en que termina otra? | Sí. La hora de fin no se ocupa. | Claude (confirmar) |
-| ¿Hay horario laboral? | Lunes a viernes, de 08:00 a 18:00. No hay calendario de feriados. | Claude (confirmar) |
-| ¿Cuánto puede durar? | De 30 minutos a 4 horas, en bloques de 30 minutos (`:00` y `:30`). | Claude (confirmar) |
-| ¿Y si los asistentes superan la capacidad? | Se rechaza y se dice la capacidad. | Claude (confirmar) |
-| ¿Se reserva en el pasado? ¿Con cuánta anticipación? | En el pasado no. Como máximo, 60 días después de hoy. | Claude (confirmar) |
-| ¿Qué zona horaria y qué formato? | La hora local del servidor. Fecha `AAAA-MM-DD`, hora `HH:MM` de 24 horas. | Claude (confirmar) |
-| ¿Qué mensaje se ve si algo no se puede? | Uno en español que dice qué corregir (ver Contrato). Se informa un solo error a la vez. | Claude (confirmar) |
-| ¿Para qué se guardan nombre y correo? | El pedido los exige. Quedan en memoria con la reserva y ninguna ruta los muestra. | Claude (confirmar) |
-| ¿Qué se devuelve de quien reserva? | Nada: ni nombre ni correo. Se devuelve un código secreto para cancelar (función 3). | Claude (confirmar) |
+| ¿Una reserva puede empezar a la hora en que termina otra? | Sí. La hora de fin no se ocupa. | Usuario |
+| ¿Hay horario laboral? | Lunes a viernes, de 08:00 a 18:00. No hay calendario de feriados. | Usuario |
+| ¿Cuánto puede durar? | De 30 minutos a 4 horas, en bloques de 30 minutos (`:00` y `:30`). | Usuario |
+| ¿Y si los asistentes superan la capacidad? | Se rechaza y se dice la capacidad. | Usuario |
+| ¿Se reserva en el pasado? ¿Con cuánta anticipación? | En el pasado no. Como máximo, 60 días después de hoy. | Usuario |
+| ¿Qué zona horaria y qué formato? | La hora local del servidor. Fecha `AAAA-MM-DD`, hora `HH:MM` de 24 horas. | Usuario |
+| ¿Qué mensaje se ve si algo no se puede? | Uno en español que dice qué corregir (ver Contrato). Se informa un solo error a la vez. | Usuario |
+| ¿Para qué se guardan nombre y correo? | El pedido los exige. Quedan en memoria con la reserva y ninguna ruta los muestra. | Usuario |
+| ¿Qué se devuelve de quien reserva? | Nada: ni nombre ni correo. Se devuelve un código secreto para cancelar (función 3). | Usuario |
 
 ## Contrato
 

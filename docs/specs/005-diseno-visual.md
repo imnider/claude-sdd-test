@@ -1,7 +1,7 @@
 # Especificación: diseño visual
 
 - **Función:** mejora de la 4 · Una página para reservar (pedida por el usuario, no está en `docs/requerimiento.md`)
-- **Estado:** borrador
+- **Estado:** aprobada
 - **Pruebas:** `tests/diseno.test.js`
 
 ## Qué problema resuelve
@@ -14,11 +14,11 @@ La página funciona, pero parece un formulario sin terminar. Debe verse corporat
 |---|---|---|
 | ¿Qué estilo? | Corporativo, simple, colores planos, sin degradados, con modo claro y oscuro. | Usuario |
 | ¿Cómo se mantiene la armonía? | Con componentes internos, y todo personalizado: listas, calendario, scrollbar. | Usuario |
-| ¿Cuál es la idea visual? | Señalética de edificio: cada sala es una placa con su color y su piso en grande. La sala elegida da el color de acento a toda la página. | Claude (confirmar) |
-| ¿Cómo se hacen los componentes sin framework? | Elementos personalizados del navegador (`<ui-select>`, `<ui-fecha>`…), uno por archivo. Envuelven el campo nativo, que sigue guardando el valor. | Claude (confirmar) |
-| ¿Qué modo se ve la primera vez? | El del sistema. Si la persona lo cambia, se recuerda en ese navegador. | Claude (confirmar) |
-| ¿Qué tipografía? | Las del sistema (DIN en títulos si existe). No se descarga nada. | Claude (confirmar) |
-| ¿Qué se anima? | Solo respuestas a una acción: elegir sala, ver el día, recibir el código, cambiar de modo. Nada se mueve solo. | Claude (confirmar) |
+| ¿Cuál es la idea visual? | Señalética de edificio: cada sala es una placa con su color y su piso en grande. La sala elegida da el color de acento a toda la página. | Usuario |
+| ¿Cómo se hacen los componentes sin framework? | Elementos personalizados del navegador (`<ui-select>`, `<ui-fecha>`…), uno por archivo. Envuelven el campo nativo, que sigue guardando el valor. | Usuario |
+| ¿Qué modo se ve la primera vez? | El del sistema. Si la persona lo cambia, se recuerda en ese navegador. | Usuario |
+| ¿Qué tipografía? | Las del sistema (DIN en títulos si existe). No se descarga nada. | Usuario |
+| ¿Qué se anima? | Solo respuestas a una acción: elegir sala, ver el día, recibir el código, cambiar de modo. Nada se mueve solo. | Usuario |
 
 ## Contrato
 

@@ -1,7 +1,7 @@
 # Especificación: página para reservar
 
 - **Función:** 4 · Una página para reservar
-- **Estado:** borrador
+- **Estado:** aprobada
 - **Pruebas:** `tests/pagina.test.js`
 
 ## Qué problema resuelve
@@ -12,9 +12,9 @@ La gente reserva, ve qué horas están ocupadas y cancela desde el navegador, si
 
 | Pregunta | Decisión | Quién decidió |
 |---|---|---|
-| ¿Una página o varias? | Una sola, la que ya existe: salas, reservar y cancelar. | Claude (confirmar) |
-| ¿Dónde están las reglas? | Decide la API. La página solo ayuda a elegir (ofrece las horas y los días que se pueden reservar) y muestra el mensaje que la API devuelve, tal cual; el navegador no valida por su cuenta (`novalidate`). | Claude (confirmar) |
-| ¿Cuándo se ven las horas ocupadas? | Al elegir sala y fecha, y se actualizan después de reservar o cancelar. | Claude (confirmar) |
+| ¿Una página o varias? | Una sola, la que ya existe: salas, reservar y cancelar. | Usuario |
+| ¿Dónde están las reglas? | Decide la API. La página solo ayuda a elegir (ofrece las horas y los días que se pueden reservar) y muestra el mensaje que la API devuelve, tal cual; el navegador no valida por su cuenta (`novalidate`). | Usuario |
+| ¿Cuándo se ven las horas ocupadas? | Al elegir sala y fecha, y se actualizan después de reservar o cancelar. | Usuario |
 
 ## Contrato
 

@@ -1,7 +1,7 @@
 # Especificación: ver las reservas de una sala en un día
 
 - **Función:** 2 · Ver las reservas de una sala en un día
-- **Estado:** borrador
+- **Estado:** aprobada
 - **Pruebas:** `tests/ver-reservas.test.js`
 
 ## Qué problema resuelve
@@ -12,8 +12,8 @@ Antes de reservar, una persona quiere saber qué horas de una sala están ocupad
 
 | Pregunta | Decisión | Quién decidió |
 |---|---|---|
-| ¿Qué se muestra de las otras personas? | Nada: solo las horas ocupadas. Para saber qué está libre no hace falta más. | Claude (confirmar) |
-| ¿Se pueden ver días pasados o fines de semana? | Sí, cualquier fecha que exista. | Claude (confirmar) |
+| ¿Qué se muestra de las otras personas? | Nada: solo las horas ocupadas. Para saber qué está libre no hace falta más. | Usuario |
+| ¿Se pueden ver días pasados o fines de semana? | Sí, cualquier fecha que exista. | Usuario |
 
 ## Contrato
 

@@ -14,7 +14,7 @@ Número y título en `docs/requerimiento.md`: **1 · Crear una reserva**. Ademá
   - **CA-04** · Cuando se pide en sábado (2030-01-12), en domingo (2030-01-13), de 07:30 a 08:30, de 17:30 a 18:30, de 10:15 a 11:00, de 10:00 a 14:30, de 11:00 a 10:00 o de 10:00 a 10:00, entonces responde 400 con el mensaje de horario.
   - **CA-05** · Cuando se pide para 2030-01-04 (pasado), para hoy de 08:00 a 09:00 o para 2030-03-11 (63 días), entonces responde 400 con `La reserva debe ser desde ahora y hasta 60 días después de hoy`.
   - **CA-06** · Cuando se pide sin nombre, con correo `ana` y con 0 asistentes, entonces responde 400 con `Revisa estos datos: nombre, correo, asistentes`.
-- Preguntas abiertas que resolviste y cómo. Las propuso Claude; las que siguen como «Claude (confirmar)» en la especificación son supuestos por confirmar:
+- Preguntas abiertas que resolviste y cómo. Las propuso Claude y las aprobó el autor:
   - ¿Una reserva puede empezar a la hora en que termina otra? Sí. La hora de fin no se ocupa.
   - ¿Hay horario laboral? Lunes a viernes, de 08:00 a 18:00. No hay calendario de feriados.
   - ¿Cuánto puede durar? De 30 minutos a 4 horas, en bloques de 30 minutos (`:00` y `:30`).

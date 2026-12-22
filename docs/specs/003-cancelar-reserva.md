@@ -1,7 +1,7 @@
 # Especificación: cancelar una reserva
 
 - **Función:** 3 · Cancelar una reserva
-- **Estado:** borrador
+- **Estado:** aprobada
 - **Pruebas:** `tests/cancelar-reserva.test.js`
 
 ## Qué problema resuelve
@@ -12,9 +12,9 @@ Quien ya no necesita la sala la libera para que otra persona la use.
 
 | Pregunta | Decisión | Quién decidió |
 |---|---|---|
-| ¿Quién puede cancelar? | Solo quien tiene el código que se entregó al crear la reserva. No hay inicio de sesión, y el correo no sirve: lo conoce cualquiera. | Claude (confirmar) |
-| ¿Se cancela una reserva que ya empezó? | No. | Claude (confirmar) |
-| ¿Y si se pierde el código? | No se puede recuperar. | Claude (confirmar) |
+| ¿Quién puede cancelar? | Solo quien tiene el código que se entregó al crear la reserva. No hay inicio de sesión, y el correo no sirve: lo conoce cualquiera. | Usuario |
+| ¿Se cancela una reserva que ya empezó? | No. | Usuario |
+| ¿Y si se pierde el código? | No se puede recuperar. | Usuario |
 
 ## Contrato
 
