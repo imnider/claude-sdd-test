@@ -58,6 +58,7 @@ Número y título en `docs/requerimiento.md`: **1 · Crear una reserva**. Ademá
   - CA-04 · al elegir sala y fecha muestra las horas ocupadas
   - CA-05 · dice que no hay reservas si el día está libre
   - CA-06 · cancela con el código
+  - CA-06 · cancelar otra reserva no quita de la vista el código recién entregado
 - `tests/diseno.test.js`
   - CA-01 · no hay degradados
   - CA-02 · los colores solo están en tokens.css
@@ -68,14 +69,15 @@ Número y título en `docs/requerimiento.md`: **1 · Crear una reserva**. Ademá
 - `tests/app.test.js` (defectos corregidos, sin criterio)
   - leerCuerpo conserva una tilde partida entre dos trozos de la petición
   - un archivo que no se puede leer no detiene el servidor
+  - no busca archivos en carpetas vecinas cuyo nombre empieza por public
 
 - Rojo antes de implementar: 21 pruebas nuevas fallaban y las 3 de la plantilla pasaban (commit «Pruebas de las especificaciones 001 a 004 (en rojo)»). Las 6 del diseño también se vieron fallar antes.
 - Salida de `npm test` (últimas líneas):
 
 ```
-ℹ tests 33
+ℹ tests 35
 ℹ suites 0
-ℹ pass 33
+ℹ pass 35
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
@@ -86,13 +88,14 @@ Número y título en `docs/requerimiento.md`: **1 · Crear una reserva**. Ademá
 
 ## Revisión
 
-- Algo que Claude propuso y rechazaste o corregiste, y por qué: **PENDIENTE, lo escribe el autor.**
-- Revisión de seguridad: ¿tu cambio expone datos de personas o secretos? ¿Cómo lo comprobaste? **PENDIENTE, lo escribe el autor.** Hechos de la revisión que hizo Claude, para comprobarlos:
+- Algo que Claude propuso y rechazaste o corregiste, y por qué: Acepté casi todo. Lo hice investigar primero el proyecto para que tuviera el contexto, y a partir de ahí se manejó muy bien; supongo que se debe a que es un proyecto bastante pequeño, pero en general fue una tarea que pudo cumplir solo con que yo respondiera dudas del negocio.
+- Revisión de seguridad: ¿tu cambio expone datos de personas o secretos? ¿Cómo lo comprobaste? No expone datos ni secretos. Se comprobó a través de un agente revisor de seguridad y de un hook para proteger las variables de entorno. Detalle de la revisión:
   - La respuesta 201 y la consulta de horas no incluyen nombre ni correo. Lo comprueban `CA-01` de `reservas.test.js` y `CA-01` de `ver-reservas.test.js`.
   - Hallazgo corregido: un archivo de `public/` ilegible podía detener el servidor (`src/app.js`, `servirArchivo`).
+  - Hallazgo corregido: la comprobación de la carpeta `public/` aceptaba carpetas vecinas con nombre parecido (`src/app.js`, `servirArchivo`).
   - Riesgo aceptado: otra web abierta en la misma máquina podría crear reservas, porque la API no revisa el origen. No podría leer datos.
   - Riesgo aceptado: no hay límite de tamaño de la petición. La app solo escucha en `127.0.0.1`.
 
 ## Qué aprendí
 
-**PENDIENTE, lo escribe el autor** (una o dos frases).
+Aprendí que lo más importante es organizar el espacio de trabajo del agente: sus skills, subagentes y hooks; un buen espacio de trabajo permite que el código sea íntegro y funcional.

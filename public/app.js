@@ -93,8 +93,9 @@ alEnviar('reservar', async () => {
 });
 
 alEnviar('cancelar', async () => {
-  await llamarApi(`/api/reservas/${encodeURIComponent(campo('codigo').value.trim())}`, { method: 'DELETE' });
-  campo('boleto').codigo = '';
+  const codigo = campo('codigo').value.trim();
+  await llamarApi(`/api/reservas/${encodeURIComponent(codigo)}`, { method: 'DELETE' });
+  if (campo('boleto').codigo === codigo) campo('boleto').codigo = ''; // El de otra reserva se conserva.
   return 'Reserva cancelada';
 });
 

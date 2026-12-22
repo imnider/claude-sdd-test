@@ -27,7 +27,7 @@ async function leerCuerpo(req) {
 
 function servirArchivo(res, ruta) {
   const archivo = path.join(CARPETA_PUBLICA, ruta === '/' ? 'index.html' : ruta);
-  if (!archivo.startsWith(CARPETA_PUBLICA) || !fs.existsSync(archivo) || fs.statSync(archivo).isDirectory()) {
+  if (!archivo.startsWith(CARPETA_PUBLICA + path.sep) || !fs.existsSync(archivo) || fs.statSync(archivo).isDirectory()) {
     return responderJson(res, 404, { error: 'Ruta no encontrada' });
   }
   res.writeHead(200, { 'Content-Type': TIPOS[path.extname(archivo)] || 'application/octet-stream' });

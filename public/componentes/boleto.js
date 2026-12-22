@@ -5,7 +5,10 @@ import { h } from './base.js';
 const SIGNOS = '0123456789abcdef';
 
 customElements.define('ui-boleto', class extends HTMLElement {
+  get codigo() { return this.actual || ''; }
+
   set codigo(codigo) {
+    this.actual = codigo;
     clearInterval(this.giro);
     this.hidden = !codigo;
     if (!codigo) return;

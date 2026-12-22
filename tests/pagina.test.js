@@ -94,3 +94,17 @@ test('CA-06 · cancela con el código', async () => {
   await pagina.cancelar.disparar('submit');
   assert.strictEqual(pagina.mensaje.textContent, 'Reserva cancelada');
 });
+
+test('CA-06 · cancelar otra reserva no quita de la vista el código recién entregado', async () => {
+  const otra = (await app.reservar({ inicio: '15:00', fin: '16:00' })).datos.codigo;
+  const pagina = await abrirPagina();
+  await llenarYEnviar(pagina);
+  const reciente = pagina.boleto.codigo;
+  pagina.codigo.value = otra;
+  await pagina.cancelar.disparar('submit');
+  assert.strictEqual(pagina.mensaje.textContent, 'Reserva cancelada');
+  assert.strictEqual(pagina.boleto.codigo, reciente);
+  pagina.codigo.value = reciente;
+  await pagina.cancelar.disparar('submit');
+  assert.strictEqual(pagina.boleto.codigo, '');
+});
