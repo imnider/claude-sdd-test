@@ -2,7 +2,7 @@
 // Si fallan, sale con 2 y Claude ve qué pruebas fallaron.
 const { spawnSync } = require('node:child_process');
 const carpeta = process.env.CLAUDE_PROJECT_DIR || process.cwd();
-const r = spawnSync(process.execPath, ['--test'], { cwd: carpeta, encoding: 'utf8' });
+const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap'], { cwd: carpeta, encoding: 'utf8' });
 if (r.status !== 0) {
   const salida = (r.stdout || '') + (r.stderr || '');
   const fallas = salida.split('\n').filter((l) => /^not ok|^# (pass|fail)/.test(l)).join('\n');
