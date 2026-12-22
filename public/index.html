@@ -8,7 +8,12 @@
     body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; }
     table { border-collapse: collapse; width: 100%; }
     th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #ddd; }
-    .error { color: #a00; }
+    form { display: grid; grid-template-columns: 9rem 1fr; gap: .5rem; max-width: 420px; align-items: center; }
+    input, select, button { font: inherit; padding: .35rem; }
+    button { grid-column: 2; justify-self: start; }
+    #ocupadas { min-height: 1.5rem; }
+    #mensaje { font-weight: 600; color: #060; }
+    #mensaje.error { color: #a00; }
   </style>
 </head>
 <body>
@@ -18,8 +23,36 @@
     <thead><tr><th>Sala</th><th>Capacidad</th><th>Piso</th></tr></thead>
     <tbody id="salas"></tbody>
   </table>
+
   <p id="mensaje" role="status"></p>
-  <!-- Aquí va el formulario para reservar (función 4 de docs/requerimiento.md). -->
+
+  <h2>Reservar</h2>
+  <p>De lunes a viernes, de 08:00 a 18:00, en bloques de 30 minutos y por un máximo de 4 horas.</p>
+  <form id="reservar">
+    <label for="sala">Sala</label>
+    <select id="sala" required></select>
+    <label for="fecha">Fecha</label>
+    <input id="fecha" type="date" required>
+    <label for="inicio">Desde</label>
+    <input id="inicio" type="time" step="1800" required>
+    <label for="fin">Hasta</label>
+    <input id="fin" type="time" step="1800" required>
+    <label for="nombre">Nombre</label>
+    <input id="nombre" maxlength="100" autocomplete="name" required>
+    <label for="correo">Correo</label>
+    <input id="correo" type="email" maxlength="254" autocomplete="email" required>
+    <label for="asistentes">Asistentes</label>
+    <input id="asistentes" type="number" min="1" required>
+    <button>Reservar</button>
+  </form>
+  <p id="ocupadas" role="status"></p>
+
+  <h2>Cancelar una reserva</h2>
+  <form id="cancelar">
+    <label for="codigo">Código</label>
+    <input id="codigo" autocomplete="off" required>
+    <button>Cancelar reserva</button>
+  </form>
   <script src="app.js"></script>
 </body>
 </html>
