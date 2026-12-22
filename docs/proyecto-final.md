@@ -88,7 +88,7 @@ Número y título en `docs/requerimiento.md`: **1 · Crear una reserva**. Ademá
 
 ## Revisión
 
-- Algo que Claude propuso y rechazaste o corregiste, y por qué: Acepté casi todo. Lo hice investigar primero el proyecto para que tuviera el contexto, y a partir de ahí se manejó muy bien; supongo que se debe a que es un proyecto bastante pequeño, pero en general fue una tarea que pudo cumplir solo con que yo respondiera dudas del negocio.
+- Algo que Claude propuso y rechazaste o corregiste, y por qué: Acepté casi todo. Lo hice investigar primero el proyecto para que tuviera el contexto, y a partir de ahí se manejó muy bien; supongo que se debe a que es un proyecto bastante pequeño, pero en general fue una tarea que pudo cumplir solo con que yo respondiera dudas del negocio. Lo que sí corregí fue el diseño de la página: la primera versión era muy básica y pedí rehacerla con un estilo corporativo propio, colores planos sin degradados, modo claro y oscuro y todos los controles personalizados.
 - Revisión de seguridad: ¿tu cambio expone datos de personas o secretos? ¿Cómo lo comprobaste? No expone datos ni secretos. Se comprobó a través de un agente revisor de seguridad y de un hook para proteger las variables de entorno. Detalle de la revisión:
   - La respuesta 201 y la consulta de horas no incluyen nombre ni correo. Lo comprueban `CA-01` de `reservas.test.js` y `CA-01` de `ver-reservas.test.js`.
   - Hallazgo corregido: un archivo de `public/` ilegible podía detener el servidor (`src/app.js`, `servirArchivo`).
